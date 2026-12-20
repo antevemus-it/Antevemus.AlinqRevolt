@@ -1,6 +1,6 @@
 # 🧪 Testes
 
-A suíte roda no PHPUnit 11 sob o PHP 8.4, sem extensão do PHP exigida:
+A suíte roda no PHPUnit 11 sob o PHP 8.4, 8.5 e 8.6 (a matriz da CI), sem extensão do PHP exigida:
 
 ```bash
 XDEBUG_MODE=off vendor/bin/phpunit --no-coverage

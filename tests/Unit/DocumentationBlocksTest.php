@@ -22,7 +22,7 @@ use Throwable;
  * message of the exception. Any other comment is prose. The reader is the one of ALinq's
  * ReadmeConsumerGapsTest (antevemus/alinq-collection 2.2.1), with the marker required on every block.
  *
- * @version    1.0.0
+ * @version    1.0.2
  * @package    Antevemus\ALinqRevolt\Tests
  * @subpackage Unit
  */
@@ -167,7 +167,7 @@ final class DocumentationBlocksTest extends TestCase
             }
             [, $statement, $comment] = $m;
             if (preg_match('/^throws (\w+): (.+)$/', $comment, $t)) {
-                $lines[$n] = 'try { ' . $statement . '; $__results[] = "no exception"; } catch (\Throwable $__e) { $__results[] = [(new \ReflectionClass($__e))->getShortName(), $__e->getMessage()]; }';
+                $lines[$n] = 'try { $__discarded = ' . $statement . '; $__results[] = "no exception"; } catch (\Throwable $__e) { $__results[] = [(new \ReflectionClass($__e))->getShortName(), $__e->getMessage()]; }';
                 $expectations[] = [[$t[1], $t[2]], trim($line)];
                 continue;
             }

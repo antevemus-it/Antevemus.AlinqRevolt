@@ -1,6 +1,6 @@
 # 🧪 Tests
 
-The suite runs on PHPUnit 11 under PHP 8.4, with no PHP extension required:
+The suite runs on PHPUnit 11 under PHP 8.4, 8.5 and 8.6 (the CI matrix), with no PHP extension required:
 
 ```bash
 XDEBUG_MODE=off vendor/bin/phpunit --no-coverage

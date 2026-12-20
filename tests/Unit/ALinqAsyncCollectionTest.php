@@ -32,7 +32,7 @@ use function Amp\delay;
  * demand, never more than `concurrency` items started and not delivered, early stop cancels what is in
  * flight); errors and time limits at the item's position; the argument checks; the sources accepted.
  *
- * @version    1.0.0
+ * @version    1.0.2
  * @package    Antevemus\ALinqRevolt\Tests
  * @subpackage Unit
  */
@@ -208,13 +208,13 @@ final class ALinqAsyncCollectionTest extends TestCase
             yield 3.5 => 'not iterable';
         })();
         try {
-            ALinqAsyncCollection::from($source)->selectManyAsync(static fn(mixed $v): mixed => $v)->toArray();
+            $ignored = ALinqAsyncCollection::from($source)->selectManyAsync(static fn(mixed $v): mixed => $v)->toArray();
             $this->fail('no exception');
         } catch (ALinqAsyncException $e) {
             $this->assertSame('selectMany() expects the selector to return an iterable, string returned for key float', $e->getPrevious()?->getMessage());
         }
         try {
-            ALinqAsyncCollection::from([5 => 'x'])->selectManyAsync(static fn(mixed $v): mixed => $v)->toArray();
+            $ignored = ALinqAsyncCollection::from([5 => 'x'])->selectManyAsync(static fn(mixed $v): mixed => $v)->toArray();
             $this->fail('no exception');
         } catch (ALinqAsyncException $e) {
             $this->assertSame('selectMany() expects the selector to return an iterable, string returned for key 5', $e->getPrevious()?->getMessage());
@@ -307,7 +307,7 @@ final class ALinqAsyncCollectionTest extends TestCase
     public function testAThirdParameterReceivesTheCancellationOfTheItem(): void
     {
         $received = [];
-        ALinqAsyncCollection::from(['a', 'b'])->selectAsync(static function (string $v, int $k, Cancellation $cancellation) use (&$received): string {
+        $ignored = ALinqAsyncCollection::from(['a', 'b'])->selectAsync(static function (string $v, int $k, Cancellation $cancellation) use (&$received): string {
             $received[] = $cancellation;
             return $v;
         })->toArray();
@@ -342,8 +342,8 @@ final class ALinqAsyncCollectionTest extends TestCase
             $calls++;
             return $v;
         });
-        $stage->toArray();
-        $stage->toArray();
+        $ignored = $stage->toArray();
+        $ignored = $stage->toArray();
         $this->assertSame(4, $calls);
         $this->assertSame(2, $stage->remember()->count());
 
@@ -353,7 +353,7 @@ final class ALinqAsyncCollectionTest extends TestCase
         $this->assertSame([1], $once->toArray());
         $this->expectException(\Exception::class);
         $this->expectExceptionMessage('Cannot traverse an already closed generator');
-        $once->toArray();
+        $ignored = $once->toArray();
     }
 
     public function testItRunsInsideAFiberToo(): void
@@ -548,7 +548,7 @@ final class ALinqAsyncCollectionTest extends TestCase
     {
         $this->expectException(ALinqAsyncException::class);
         $this->expectExceptionMessage('whereAsync(): the item at position 0 (key 0) failed with LogicException');
-        ALinqAsyncCollection::from([new stdClass()])->whereAsync(static fn(): bool => throw new LogicException('x'))->toArray();
+        $ignored = ALinqAsyncCollection::from([new stdClass()])->whereAsync(static fn(): bool => throw new LogicException('x'))->toArray();
     }
 
     public function testAKeyThatIsNotIntOrStringIsNamedByItsType(): void
@@ -557,7 +557,7 @@ final class ALinqAsyncCollectionTest extends TestCase
             yield new stdClass() => 1;
         })();
         try {
-            ALinqAsyncCollection::from($source)->selectAsync(static fn(): int => throw new RuntimeException())->toArray();
+            $ignored = ALinqAsyncCollection::from($source)->selectAsync(static fn(): int => throw new RuntimeException())->toArray();
             $this->fail('no exception');
         } catch (ALinqAsyncException $e) {
             $this->assertInstanceOf(stdClass::class, $e->getKey());
@@ -592,7 +592,7 @@ final class ALinqAsyncCollectionTest extends TestCase
     {
         // item 1 finishes after its 30 ms limit while the head (item 0) is still running: it must not be delivered
         try {
-            ALinqAsyncCollection::from([0.06, 0.04])->selectAsync(static function (float $s): float {
+            $ignored = ALinqAsyncCollection::from([0.06, 0.04])->selectAsync(static function (float $s): float {
                 delay($s);
                 return $s;
             }, 2, 0.05)->toArray();
@@ -602,7 +602,7 @@ final class ALinqAsyncCollectionTest extends TestCase
             $this->assertSame(0, $e->getPosition(), 'the head ran out of time first in source order');
         }
         try {
-            ALinqAsyncCollection::from([0.01, 0.08])->selectAsync(static function (float $s): float {
+            $ignored = ALinqAsyncCollection::from([0.01, 0.08])->selectAsync(static function (float $s): float {
                 delay($s);
                 return $s;
             }, 2, 0.05)->toArray();
@@ -615,7 +615,7 @@ final class ALinqAsyncCollectionTest extends TestCase
     public function testAClosureThatThrowsACancelledExceptionOfItsOwnIsNotATimeout(): void
     {
         try {
-            ALinqAsyncCollection::from([1])->selectAsync(static fn(): never => throw new CancelledException(), 1, 1.0)->toArray();
+            $ignored = ALinqAsyncCollection::from([1])->selectAsync(static fn(): never => throw new CancelledException(), 1, 1.0)->toArray();
             $this->fail('no exception');
         } catch (ALinqAsyncException $e) {
             $this->assertFalse($e->isTimeout());
@@ -696,7 +696,7 @@ final class ALinqAsyncCollectionTest extends TestCase
                 $inFlight--;
                 return [];
             });
-            $stage?->toArray();
+            $ignored = $stage?->toArray();
             $this->assertSame(8, $peak, $operator);
         }
     }

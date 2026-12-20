@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-20
+
+A PATCH release for PHP 8.5 and 8.6: the CI runs them, and the suite passes on them with `antevemus/alinq-collection` 2.5.0. No change in `src/`.
+
+### Changed
+
+- **CI**: the test matrix runs PHP 8.4, 8.5 and 8.6 (8.5 and 8.6 added). The Quality workflow (mutation testing) runs on every push to `main` instead of every Monday: the code only changes with a push.
+
+### Fixed
+
+- Tests: the statements that call `toArray()` only for its effect (to raise the expected exception, to count the calls, to warm the pool) keep the result in `$ignored`. With `antevemus/alinq-collection` 2.5.0, whose `toArray()` is `#[\NoDiscard]`, PHP 8.5 and later warned on each of them and `failOnWarning` failed the suite. Nothing changes in `src/`.
+
+### Notes
+
+- **Suite**: 99 tests, 4436 assertions, none skipped, the same as in 1.0.1, on PHP 8.4.28, 8.5.14 and 8.6.1.
+
 ## [1.0.1] - 2026-10-21
 
 A PATCH release with documentation only: a new page explains why the package runs on Revolt and Amp, how it sits on the core, and what a companion for another event loop implements. No change in `src/`.

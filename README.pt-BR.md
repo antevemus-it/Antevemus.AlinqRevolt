@@ -1,7 +1,7 @@
 # Antevemus ALinq Revolt
 
 [![CI](https://github.com/antevemus-it/Antevemus.AlinqRevolt/actions/workflows/tests.yml/badge.svg)](https://github.com/antevemus-it/Antevemus.AlinqRevolt/actions/workflows/tests.yml)
-[![Latest Stable Version](https://img.shields.io/badge/release-v1.0.1-blue.svg)](https://github.com/antevemus-it/Antevemus.AlinqRevolt/releases)
+[![Latest Stable Version](https://img.shields.io/badge/release-v1.0.2-blue.svg)](https://github.com/antevemus-it/Antevemus.AlinqRevolt/releases)
 [![PHP Version](https://img.shields.io/badge/php-%3E%3D8.4-8892BF.svg)](https://www.php.net/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Tests Passing](https://img.shields.io/badge/tests-99%20passed%20%7C%204436%20assertions-success.svg)](docs/pt-BR/quality/tests.md)
@@ -92,7 +92,7 @@ Uma Fiber só ganha tempo enquanto o código dentro dela espera I/O **não bloqu
 
 ## 🧪 Qualidade
 
-- **Testes:** 99 testes PHPUnit (`vendor/bin/phpunit`) e 4436 asserções, 100% passando no PHP 8.4: os operadores e o runner, propriedades com o núcleo como oráculo, a prova de ganho contra um servidor HTTP local, e os blocos de código da documentação.
+- **Testes:** 99 testes PHPUnit (`vendor/bin/phpunit`) e 4436 asserções, 100% passando no PHP 8.4, 8.5 e 8.6 (a matriz da CI): os operadores e o runner, propriedades com o núcleo como oráculo, a prova de ganho contra um servidor HTTP local, e os blocos de código da documentação.
 - **Propriedades:** 200 entradas semeadas por propriedade: `selectAsync()`/`whereAsync()`/`selectManyAsync()` respondem como `select()`/`where()`/`selectMany()` do núcleo para qualquer concorrência, `take(k)` inicia no máximo k + concorrência itens, e os operadores do núcleo mais adiante respondem como sobre a versão síncrona.
 - **Teste de mutação:** Infection sobre todo o `src/`, MSI 97,74% (4 mutantes escapados, todos equivalentes); o workflow de Qualidade exige 96%.
 - **O relatório**, a tabela de tempos e a rodada de mutação: [Testes](docs/pt-BR/quality/tests.md).
